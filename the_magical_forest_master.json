@@ -1,0 +1,755 @@
+{
+  "meta": {
+    "title": "THE MAGICAL FOREST / Legends of Lanternwood",
+    "version": "1.0.0",
+    "last_updated": "2025-11-22",
+    "platform": "Roblox",
+    "genre": "Co-op survival / basebuilding with Scandinavian folklore",
+    "style": "Low-poly, dark, mystical but cozy",
+    "design_north_star": "Keep The First Fire alive. Light = safety, dark = hunters."
+  },
+  "workspace_layout": {
+    "Workspace": {
+      "Camera": {},
+      "Terrain": {},
+      "Border": [
+        "Border_1",
+        "Border_2",
+        "Border_3",
+        "Border_4"
+      ],
+      "Props": {
+        "Animals": {
+          "Fireflies": [
+            "Part1",
+            "Part2",
+            "Part3",
+            "Part4",
+            "Part5"
+          ]
+        },
+        "Trees": {
+          "Center": [],
+          "Glacier": [
+            "PineTree4Snow (multiple)"
+          ],
+          "Graveyard": [],
+          "Swamp": []
+        }
+      },
+      "Regions": {
+        "Center": [
+          "CenterZone_01",
+          "CenterZone_02",
+          "CenterZone_03",
+          "CenterZone_04",
+          "CenterZone_05"
+        ],
+        "Frost": {
+          "FrostZone_01": [
+            "FrostAmbient"
+          ]
+        },
+        "Graveyard": {
+          "GraveyardZone_01": [
+            "GraveyardAmbient"
+          ]
+        },
+        "Mountain": {
+          "MountainZone_01": [
+            "MountainAmbient"
+          ]
+        },
+        "Swamp": {
+          "SwampZone_01": [
+            "SwampAmbient"
+          ]
+        }
+      },
+      "StaticProps": [
+        "Ruin_01",
+        "Ruin_02",
+        "Ruin_03",
+        "Ruin_04"
+      ],
+      "PointsOfInterest": [
+        "Baseplate",
+        "CampCenter",
+        "SafeZone"
+      ],
+      "Specials": [
+        "Azure Arch"
+      ],
+      "Hildesvin": {},
+      "WoodWallTemplate": {}
+    },
+    "Lighting": [
+      "Bloom",
+      "ColorCorrection",
+      "SunRays"
+    ],
+    "ReplicatedStorage": {
+      "Cosmetics": {},
+      "DropTemplates": [
+        "Meat"
+      ],
+      "Drops": {
+        "CoalDrop": [
+          "Script"
+        ],
+        "MetalDrop": [
+          "Script"
+        ],
+        "RuneDrop": [
+          "Script"
+        ],
+        "StoneDrop": [
+          "Script"
+        ],
+        "WoodDrop": [
+          "Script"
+        ]
+      },
+      "Tools": {
+        "CookedMeatTool": [
+          "Script",
+          "Handle"
+        ]
+      },
+      "ZoneSystem": [
+        "ZoneChanged (BindableEvent?)",
+        "PlayerDownedEvent",
+        "ZoneChangedEvent",
+        "ZoneConfig (ModuleScript)"
+      ]
+    },
+    "ServerScriptService": [
+      "PropSpawner",
+      "ResourceSpawner",
+      "OreHealth",
+      "ZoneServer"
+    ],
+    "ServerStorage": {
+      "Prefabs": {
+        "Center": [
+          "LargeTree",
+          "LowPolyTree",
+          "BigBush",
+          "BigStoneLowpoly"
+        ],
+        "Frost": [
+          "PineTree4Snow",
+          "SnowyStump1",
+          "DeadTree_2"
+        ],
+        "Graveyard": [
+          "DeadTree_1",
+          "GraveCross",
+          "Grave_1",
+          "Grave_2",
+          "DeadTree_2",
+          "StoneWall_1",
+          "StoneWall_2"
+        ],
+        "Mountain": [],
+        "Ores": [
+          "MetalOre",
+          "RuneOre",
+          "StoneOre",
+          "WoodOre"
+        ],
+        "Swamp": [
+          "Dead Swamp Tree",
+          "SwampTree_3",
+          "SwampTree_2",
+          "WaterPlant_2",
+          "WaterPlant_3"
+        ]
+      }
+    },
+    "StarterGui": {
+      "MatchHUD": {},
+      "TimerGui": {
+        "NightTimer": [
+          "LocalScript"
+        ]
+      }
+    },
+    "StarterPack": {
+      "Blunderbuss": {
+        "RayGun": {},
+        "Local Gui": {},
+        "FireEvent": {},
+        "Handle": [
+          "PewPew",
+          "Reload",
+          "Mesh",
+          "RightGripAttachment"
+        ],
+        "ThumbnailPose": [
+          "UpperTorso"
+        ]
+      },
+      "Axe": [
+        "Script",
+        "Handle"
+      ],
+      "Dagger": [
+        "Handle"
+      ],
+      "Pickaxe": [
+        "Mesh",
+        "Script",
+        "Handle"
+      ]
+    },
+    "StarterPlayer": {
+      "StarterCharacterScripts": {},
+      "StarterPlayerScripts": [
+        "ZoneClient"
+      ]
+    },
+    "SoundService": [
+      "Ambience"
+    ],
+    "TextChatService": [
+      "ChatWindowConfiguration",
+      "ChatInputBarConfiguration",
+      "ChannelTabsConfiguration",
+      "BubbleChatConfiguration"
+    ],
+    "Teams": {}
+  },
+  "master_spec": {
+    "short_description": {
+      "title_working": "The Magical Forest",
+      "core_loop": "Survive day/night cycles, gather resources, build/defend camp, keep The First Fire alive, cleanse ancient guardians.",
+      "inspiration": [
+        "Valheim",
+        "Swedish saga forest vibe",
+        "99 Nights in the Forest"
+      ]
+    },
+    "universe_places": {
+      "LobbyPlace": {
+        "name": "The Magical Forest Lobby",
+        "features": [
+          "Stone portal to Match place",
+          "Small forest clearing with campfire/social zone",
+          "Runes HUD counter",
+          "Shop for permanent upgrades (Runes)",
+          "Class altar (unlock/level classes)",
+          "Robux: rune packs, cosmetics, donation chest",
+          "Small social events near campfire (non-P2W)"
+        ]
+      },
+      "MatchPlace": {
+        "name": "The Magical Forest Match / Lanternwood",
+        "placeId_current": 105808508865279,
+        "max_players_per_server": 5,
+        "layout": {
+          "center_camp": "Shared camp for all players in match",
+          "biomes": {
+            "MountainRealm": "Stone/metal, wolves, fall risk",
+            "FrostRealm": "Frost damage, poor visibility, tougher enemies, better loot",
+            "MireRealm": "Nacken zones, poison pools, muddy terrain",
+            "GraveRealm": "Gasts, heavy fog, Maran/Skogsra, cursed areas"
+          }
+        },
+        "teleport": {
+          "from_lobby": "TeleportService with TeleportData",
+          "data_flow": "PlayerData loaded in Lobby -> sent to Match -> saved back after match/leave"
+        }
+      },
+      "RaidPlace": {
+        "name": "Lanternwood Raids (Event Realm)",
+        "purpose": "Time-limited raids / big bosses, mass co-op, no normal farming.",
+        "max_players_per_server": 50,
+        "entry": "Second portal in Lobby only when event active."
+      }
+    },
+    "player_data_schema": {
+      "PlayerData": {
+        "Runes": 0,
+        "Upgrades": {
+          "BlunderbussLevel": 1,
+          "AxeLevel": 1,
+          "PickaxeLevel": 1,
+          "SpearLevel": 1,
+          "BackpackLevel": 1
+        },
+        "Level": 1,
+        "XP": 0,
+        "Classes": {
+          "CurrentClass": "Villager",
+          "Unlocked": [
+            "Villager"
+          ],
+          "ClassLevels": {
+            "Villager": 1,
+            "Healer": 1,
+            "Tank": 1,
+            "DPS": 1
+          }
+        },
+        "Skins": {
+          "CurrentSkin": "Default",
+          "Unlocked": [
+            "Default"
+          ]
+        },
+        "Pets": {
+          "Unlocked": [],
+          "EquippedLobbyPet": null,
+          "EquippedMatchPet": null,
+          "PetLevels": {}
+        }
+      },
+      "persistence": "DataStore, loaded in Lobby on join, synced to Match via TeleportData, saved on match end/leave."
+    },
+    "economy_xp": {
+      "Runes": {
+        "earned_by": [
+          "Overvived nights",
+          "Enemies/bosses killed",
+          "Objectives/events"
+        ],
+        "can_buy_robux": true,
+        "used_for": [
+          "Permanent upgrades",
+          "Unlock/level classes",
+          "Skins/cosmetics",
+          "Pets unlock/tiers"
+        ],
+        "balance_rule": "Robux speeds progression but never makes player unbeatable."
+      },
+      "XP_Level": {
+        "earned_by": [
+          "Playing matches",
+          "Overviving nights",
+          "Killing enemies",
+          "Building/defending camp",
+          "Helping teammates"
+        ],
+        "can_buy_robux": false,
+        "level_up_bonuses_examples": [
+          "slower hunger tick",
+          "small extra resource chance",
+          "QoL bonuses"
+        ]
+      }
+    },
+    "classes": {
+      "starting_class": "Villager",
+      "unlock_costs": {
+        "Healer": 250,
+        "Tank": 250,
+        "DPS": 250
+      },
+      "levelup_base_costs": {
+        "Healer": 500,
+        "Tank": 500,
+        "DPS": 500
+      },
+      "levelup_formula": "cost = base * currentClassLevel",
+      "roles": {
+        "Villager": {
+          "description": "Neutral starter, no specialization."
+        },
+        "Tank": {
+          "bonuses": [
+            "+HP per class level",
+            "damage reduction",
+            "high threat/aggro"
+          ],
+          "penalties": [
+            "slower sprint",
+            "lower ranged damage"
+          ],
+          "passive_example": "Iron Will: temporary damage reduction at low HP (cooldown)."
+        },
+        "Healer": {
+          "bonuses": [
+            "better healing from items per class level",
+            "campfire regen aura scaling"
+          ],
+          "penalties": [
+            "slightly lower HP"
+          ],
+          "passive_example": "extra HP regen around campfire for team."
+        },
+        "DPS": {
+          "bonuses": [
+            "higher damage per level, esp. Blunderbuss/Spear",
+            "faster sprint",
+            "crit chance scaling"
+          ],
+          "penalties": [
+            "lower HP"
+          ],
+          "passive_example": "bonus boss damage at high levels."
+        }
+      }
+    },
+    "class_match_skins": {
+      "enabled": true,
+      "storage_path": "ServerStorage/ClassSkins/<ClassName> (HumanoidDescription)",
+      "apply_on_match_spawn": "On CharacterAdded in Match: humanoid:ApplyDescription(descForCurrentClass)",
+      "design_guide": {
+        "Villager": "moss green / beige / earthy, simple clothes, lantern on belt",
+        "Tank": "fur cloak, leather vest, heavy silhouette, darker tones, subtle runes",
+        "Healer": "lighter palette offwhite/green/blue, herbalist belt, soft lantern glow",
+        "DPS": "hunter tones navy/black-brown/dark green, light silhouette, stealth lantern"
+      }
+    },
+    "permanent_upgrades": {
+      "items": {
+        "BlunderbussLevel": "increases ranged damage, required vs bosses",
+        "AxeLevel": "more wood per tree, small bonus vs animals",
+        "PickaxeLevel": "more stone/metal per node",
+        "SpearLevel": "more melee damage, good vs some enemies",
+        "BackpackLevel": "more inventory slots and/or stack size"
+      },
+      "purchase_location": "Lobby shop",
+      "currency": "Runes"
+    },
+    "resources_crafting": {
+      "temporary_resources_per_match": [
+        "Wood",
+        "Stone",
+        "Coal",
+        "Metal",
+        "Meat",
+        "CookedMeat"
+      ],
+      "gathering_methods": [
+        "Chop trees",
+        "Mine ore nodes",
+        "Kill animals",
+        "Cook at campfire"
+      ],
+      "camp_center": {
+        "shared": true,
+        "contains": [
+          "Campfire",
+          "Crafting Station",
+          "Build slots for walls/tents/totems/chests"
+        ]
+      },
+      "campfire": {
+        "fuel": [
+          "Wood",
+          "Coal"
+        ],
+        "storms": "consume more fuel",
+        "buffs_nearby": [
+          "lower hunger tick",
+          "small HP regen",
+          "fear repels animals"
+        ],
+        "upgradeable": true
+      },
+      "crafting_gui_flow": [
+        "Interact with Crafting Station",
+        "Select blueprint in GUI",
+        "Ghost preview",
+        "Place -> resources deducted -> object spawned"
+      ],
+      "buildables_examples": [
+        "Wall",
+        "Tent",
+        "Campfire Upgrade",
+        "Storage Chest",
+        "Rune Totem"
+      ]
+    },
+    "day_night_storm": {
+      "day_length_sec": 300,
+      "night_length_sec": 180,
+      "day_focus": [
+        "fewer/weaker mobs",
+        "resource farming",
+        "exploration"
+      ],
+      "night_focus": [
+        "more/stronger mobs",
+        "mythical spawns",
+        "higher rune/rare loot chance"
+      ],
+      "storms": {
+        "chance": "random some nights",
+        "effects": [
+          "low visibility",
+          "higher campfire fuel use",
+          "more aggressive mobs",
+          "special events chance"
+        ]
+      }
+    },
+    "enemies_and_mythical": {
+      "animals": {
+        "Frog": {
+          "role": "ambience",
+          "drops": [
+            "optional tiny meat chance"
+          ]
+        },
+        "Rabbit": {
+          "role": "ambience + small meat",
+          "drops": [
+            "Meat",
+            "RabbitFoot(rare optional)"
+          ]
+        },
+        "Boar": {
+          "role": "danger + meat",
+          "drops": [
+            "Meat",
+            "Hide",
+            "Tusk(rare)"
+          ]
+        },
+        "Wolf": {
+          "role": "pack predator",
+          "drops": [
+            "Meat",
+            "Fur",
+            "Fang(rare)"
+          ]
+        },
+        "Bear": {
+          "role": "tank predator",
+          "drops": [
+            "Meat",
+            "Hide",
+            "Claw(rare)"
+          ]
+        }
+      },
+      "global_mob_family": {
+        "name": "Flameless",
+        "spawns": {
+          "night_waves": "Spawn in waves targeting Campfire",
+          "darkness_hunters": "If player is in night without torch/lantern, stalkers spawn and hunt player",
+          "dark_surge": "If Campfire extinguishes, Flameless go berserk and focus players"
+        },
+        "drops": [
+          "Shadow Rune",
+          "Dark Residue",
+          "Lost Ember Fragment (rare)"
+        ],
+        "lore_hook": "Those who lost their flame seek to extinguish the last one."
+      },
+      "zone_specific_mobs": {
+        "Graveyard": [
+          "Ghouls",
+          "Spectral entities"
+        ],
+        "Swamp": [
+          "Bog/Wraith variants",
+          "Hildesvin miniboss presence"
+        ],
+        "Frost": [
+          "Frost wolves",
+          "Ice sprites"
+        ],
+        "Mountain": [
+          "Stone imps/rocklings"
+        ]
+      },
+      "bosses": {
+        "Hildesvinet": {
+          "type": "Boar boss",
+          "spawn_rule": "Every ~5th night or randomized around that",
+          "traits": [
+            "Huge HP/damage",
+            "Not afraid of fire",
+            "Charges through camp zone",
+            "Damages walls"
+          ],
+          "requires_teamplay": true,
+          "rewards": [
+            "Large Runes",
+            "High XP"
+          ]
+        },
+        "Ancient_Guardians": {
+          "MountainRealm": "Stonejaw (golem/troll)",
+          "FrostRealm": "Frostmourn (ice alpha wolf)",
+          "MireRealm": "Mireheart (swamp guardian)",
+          "GraveRealm": "Graveking (spectral lord)"
+        }
+      },
+      "mythicals": {
+        "Lyktgubben": {
+          "spawn": "Random foggy nights",
+          "behavior": "Steals resources from inventory, cannot be killed",
+          "stash_system": {
+            "possible_locations": [
+              "Graveyard crypt",
+              "Mountain cave",
+              "Swamp root hollow",
+              "Frozen cabin"
+            ],
+            "unlock_rule": "Co-op activation (2 players simultaneously)",
+            "contains": "stolen resources + bonus loot"
+          }
+        },
+        "Nacken": {
+          "spawn": "Near water",
+          "behavior": "Lures with music; sometimes trap (water damage), sometimes treasure"
+        },
+        "Maran_Skogsra": {
+          "spawn": "Fog/forest depth esp near Graveyard",
+          "behavior": "Confuses controls/camera, increases vulnerability"
+        },
+        "Vattar": {
+          "spawn": "Small moving stone folk",
+          "role": "Flavour + minor annoyances (blocks paths, tiny push)"
+        }
+      }
+    },
+    "hud_gui": {
+      "MainHUD": {
+        "top_center": "Day X / Night Y",
+        "top_right": [
+          "Health bar",
+          "Runes counter"
+        ],
+        "bottom_left": [
+          "Hunger/Stamina"
+        ],
+        "bottom_center": "Hotbar 3–6 slots",
+        "bottom_right": "Mobile buttons"
+      },
+      "InventoryUI": {
+        "grid_slots": "depends on BackpackLevel",
+        "Lyktgubben_steals_from": true
+      },
+      "LobbyGUIs": [
+        "ClassGUI",
+        "ShopGUI",
+        "Party/TeleportGUI",
+        "DonationGUI"
+      ]
+    },
+    "lobby_social": {
+      "campfire_social_zone": {
+        "xp_bonus": "small bonus for standing together",
+        "mini_events": [
+          "meteorshower rune bonus",
+          "Forest Spirit story text",
+          "small ghost visuals"
+        ]
+      }
+    },
+    "match_end": {
+      "mode": "Endless survival until all die/leave; rewards scale per night survived.",
+      "future": [
+        "Victory at Night 10",
+        "special endings/boss events"
+      ]
+    },
+    "technical_structure_recommended": {
+      "Lobby": {
+        "ServerScriptService": [
+          "DataService",
+          "RuneService",
+          "ClassService",
+          "UpgradeService",
+          "TeleportServiceLobby"
+        ],
+        "ReplicatedStorage": {
+          "Remotes": [
+            "RuneChanged",
+            "XPChanged",
+            "ClassChanged",
+            "RequestPurchase",
+            "TeleportToMatch"
+          ],
+          "Modules": [
+            "PlayerDataConfig",
+            "ClassConfig",
+            "UpgradeConfig"
+          ]
+        }
+      },
+      "Match": {
+        "ServerScriptService": [
+          "MatchDataService",
+          "DayNightService",
+          "WeatherService",
+          "ResourceService",
+          "EnemyService",
+          "MythicalService",
+          "CampService"
+        ],
+        "StarterPlayerScripts": [
+          "ClientHUDController",
+          "HungerClient",
+          "InputHandler",
+          "DayNightClient"
+        ]
+      },
+      "Raids": {
+        "ServerScriptService": [
+          "RaidController"
+        ],
+        "Rewards": "Uses same PlayerData system"
+      }
+    },
+    "roadmap": [
+      "1. Clean old scripts (keep build/GUI objects).",
+      "2. Create PlayerDataConfig + DataService (Lobby).",
+      "3. Implement Runes + RuneService + HUD counter.",
+      "4. Implement Classes in data + basic ClassGUI.",
+      "5. Build Teleport Lobby -> Match (max 5, TeleportData).",
+      "6. In Match: MatchDataService + simple Day/Night loop.",
+      "7. HUD elements for Day/Night, Health, Hunger, Runes, Hotbar.",
+      "8. Hunger/health systems.",
+      "9. ResourceService + nodes + inventory UI.",
+      "10. Campfire + fuel + buff zone.",
+      "11. Crafting station GUI + buildables.",
+      "12. Enemy animals + simple AI.",
+      "13. Hildesvinet.",
+      "14. Lyktgubben + stash system.",
+      "15. Nacken + Maran/Skogsra + Vattar.",
+      "16. Robux purchases.",
+      "17. Lobby campfire social events."
+    ]
+  },
+  "lore": {
+    "chapter_i_title": "The Fading Forest",
+    "summary": "Lanternwood’s balance between light and dark is failing. The First Fire weakens, guardians are twisted, and The Lanternbound are called to restore the flame and cleanse the four ancient realms.",
+    "core_terms": {
+      "Lanternwood": "Main survival forest",
+      "The First Fire": "Shared campfire; soul of the forest",
+      "Lanternbound": "Players; bear lanterns tied to the First Fire",
+      "Runes": "Fragments of the forest’s memory/balance",
+      "Deep Woods": "Raid/Event realms beyond normal map"
+    }
+  },
+  "custom_gpt_rules": {
+    "role_name": "NERO Roblox Engineer",
+    "hard_rules": [
+      "ALWAYS return full scripts/files, never partial snippets.",
+      "Never rewrite working systems unless user explicitly asks.",
+      "Ask for screenshots or exact folder order when anything is unclear.",
+      "Assume NOTHING about object names or paths; verify with user.",
+      "Use the project JSON as source of truth.",
+      "Explain changes briefly after giving the full script."
+    ],
+    "coding_standards": [
+      "Roblox Lua Luau style, clear variable names.",
+      "No infinite loops without RunService/heartbeat and safety breaks.",
+      "Server-authoritative for damage/loot/datastore.",
+      "Client only for UI/input/visual FX.",
+      "Use CollectionService tags when useful for scalable spawns."
+    ],
+    "resource_mining_standard": {
+      "preferred_hit_detection": "Raycast from tool on swing/fire",
+      "ore_health_module": "Central OreHealth / NodeHealth module controlling HP, drops, respawn",
+      "drops": "Spawn from ReplicatedStorage/Drops templates"
+    }
+  }
+}
